@@ -10,6 +10,7 @@
     "test": "vitest run",
     "verify:dist": "node scripts/check-dist.mjs",
     "todos": "node scripts/todos.mjs",
+    "cv": "astro build && node scripts/make-cv.mjs",
     "deploy": "wrangler pages deploy dist"
   },
   "dependencies": {

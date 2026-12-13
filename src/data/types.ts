@@ -43,6 +43,6 @@ export type Profile = {
     demo: string;
     image: string;
   }[];
-  education: { degree: Localized; school: Localized; period: string; award: Localized };
+  education: { degree: Localized; school: Localized; period: string; award: Localized; cert: Localized };
   ui: Record<UiKey, Localized>;
 };

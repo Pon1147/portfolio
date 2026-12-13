@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace with your custom domain once set
-Sitemap: https://portfolio.pages.dev/sitemap-index.xml
+Sitemap: https://lekhoa-portfolio.pages.dev/sitemap-index.xml

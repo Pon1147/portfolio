@@ -7,7 +7,7 @@ const count = (s, re) => (s.match(re) ?? []).length;
 
 const pages = [
   { lang: 'en', file: 'dist/index.html', path: '/', cv: '/cv.pdf' },
-  { lang: 'vi', file: 'dist/vi/index.html', path: '/vi/', cv: '/cv-vi.pdf' },
+  { lang: 'vi', file: 'dist/vi/index.html', path: '/vi/', cv: '/cv.pdf' },
 ];
 const ids = ['hero', 'about', 'skills', 'experience', 'projects', 'contact'];
 

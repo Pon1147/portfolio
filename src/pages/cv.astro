@@ -1,0 +1,166 @@
+---
+// Print-only English CV. `npm run cv` turns this page into PDF with real, selectable text.
+import { profile } from '../data/profile';
+const p = profile.person;
+const gh = p.github.replace('https://', '');
+
+const skills = [
+  [
+    "Languages",
+    "TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3/SCSS"
+  ],
+  [
+    "Backend",
+    "Node.js, NestJS, Express.js, Fastify, RESTful API Design, Event-Driven Architecture, Apache Kafka, Multi-Tenancy, RBAC (CASL), JWT (RS256/JWKS), Rate Limiting"
+  ],
+  [
+    "Databases",
+    "PostgreSQL, TypeORM (Migrations, Optimistic Locking), Redis (Caching), MongoDB, SQLite"
+  ],
+  [
+    "Frontend",
+    "Angular (v16+), RxJS, Reactive Forms, Responsive Web Design"
+  ],
+  [
+    "DevOps & Cloud",
+    "Docker, Docker Compose, GitHub Actions, GitLab CI, AWS S3, Linux (Ubuntu), Prometheus, Pino"
+  ],
+  [
+    "Testing & QA",
+    "Jest, Playwright, Unit / Integration / E2E Testing, Test Case Design, Regression Testing, Security Testing (XSS, SQL Injection)"
+  ],
+  [
+    "Spoken Languages",
+    "English (professional working proficiency), Vietnamese (native)"
+  ]
+];
+
+const jobs = [
+  {
+    "role": "Software Engineer — Backend & Quality Engineering",
+    "period": "05/2025 – 12/2026",
+    "bullets": [
+      "Built the SellingSync Core Gateway with NestJS, TypeORM and PostgreSQL, enforcing tenant-level data isolation through CASL-based RBAC guards that block IDOR access between tenants.",
+      "Engineered a multi-currency invoice reconciliation engine (PENDING → PROCESSING → PAID) with cached FX rates and TypeORM optimistic locking, eliminating double-billing race conditions; added a PostgreSQL fallback that keeps billing running when the upstream CMS parameter is unpublished.",
+      "Secured contract proof uploads with AWS S3 presigned URLs plus MIME and magic-byte validation, closing a file-spoofing attack vector.",
+      "Authored 200 structured test cases (113 RBAC, 87 contract & payment lifecycle) and executed 300+ regression tests; uncovered critical unhandled HTTP 500 errors caused by a UUID validation bypass in permission guards, and verified HTTP 409 duplicate-trial protection and Redis cache invalidation.",
+      "Specified ingestion gateway endpoints and telemetry tracing for the MCIP Events Hub (Fastify, Kafka, Redis); wrote API contracts, activity flow diagrams and error specifications (HTTP 401/422/500) and integrated Prometheus metrics.",
+      "Containerized services with Docker Compose and configured CI pipelines (strict TypeScript compilation, Jest and Playwright suites) for automated deployment to Ubuntu VPS servers."
+    ]
+  },
+  {
+    "role": "Front-End Developer",
+    "period": "06/2024 – 05/2025",
+    "bullets": [
+      "Developed modular Angular (v16+) contract and billing management interfaces with Reactive Forms and RxJS-based asynchronous state handling.",
+      "Led the V2 frontend redesign of the SellingSync marketing portal, adding responsive SCSS layouts, Google Analytics 4 (GA4) event tracking and Schema.org JSON-LD structured data for SEO."
+    ]
+  }
+];
+
+const projects = [
+  {
+    "title": "Bot Delta Ecosystem — Open-Source Discord Bot Platform",
+    "period": "01/2024 – Present",
+    "meta": "github.com/Pon1147/bot-klb · Node.js, discord.js v14, SQLite, MongoDB, Jest, GitHub Actions",
+    "bullets": [
+      "Built an event-driven bot platform (630+ commits) serving 20+ Discord server communities, with interactive Components V2, paginated navigators and guild-isolated modals that prevent cross-server state leaks.",
+      "Integrated PayOS billing with HMAC-SHA256 signature verification and dynamic VietQR generation; delay locks and channel-creation safeguards prevent duplicate-order race conditions.",
+      "Designed a dual-storage data layer: SQLite (WAL mode) for low-latency local operations and MongoDB for multi-server sync, with AES-256-GCM encryption for stored tokens.",
+      "Maintained 1,300+ automated test cases across 104 test files (Jest) running in GitHub Actions CI, covering admin, payment, events and infrastructure modules.",
+      "Shipped the companion DF Toolbox Chrome extension (Manifest V3) that automates web workflows and gift-code redemption through opt-in claim APIs."
+    ]
+  },
+  {
+    "title": "LewLewStore — Personal Web Store",
+    "period": "2024 – Present",
+    "bullets": [
+      "Built and deployed the site with Astro 5 on Cloudflare Pages, using Cloudflare D1 (serverless SQLite) as the database."
+    ]
+  }
+];
+
+const education = [
+  {
+    "title": "B.Sc. in Information Technology — Lac Hong University",
+    "period": "09/2019 – 10/2023",
+    "note": "Coursework: Software Engineering, Data Structures & Algorithms, Database Management Systems, Object-Oriented Programming."
+  },
+  {
+    "title": "Second Prize, Student Scientific Research — 37th Science & Technology Festival, Lac Hong University",
+    "period": "06/2023"
+  },
+  {
+    "title": "Critical Infrastructure Protection Associate (5 modules) — OPSWAT Academy",
+    "period": "10/2019"
+  }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Le Pham Dang Khoa — CV</title>
+    <!-- is:inline so the built file renders over file:// -->
+    <style is:inline>
+      @page { size: A4; margin: 14mm 15mm; }
+      /* Arial + no ligatures: text extracts cleanly in ATS parsers */
+      body { font: 9.5pt/1.45 Arial, Helvetica, sans-serif; font-variant-ligatures: none; color: #1d2430; margin: 0 auto; max-width: 180mm; }
+      @media screen { body { padding: 10mm; } }
+      a { color: inherit; text-decoration: none; }
+      h1 { margin: 0; font-size: 21pt; color: #2b6cb0; }
+      .sub { margin: 2pt 0; font-size: 11.5pt; }
+      .contact { font-size: 8.8pt; margin: 4pt 0 0; padding-bottom: 7pt; border-bottom: 2pt solid #2b6cb0; }
+      h2 { margin: 10pt 0 5pt; padding-bottom: 2pt; border-bottom: 1pt solid #cbd5e0; font-size: 10.5pt; color: #2b6cb0; text-transform: uppercase; break-after: avoid; }
+      p { margin: 2pt 0; }
+      .item { break-inside: avoid; margin-bottom: 7pt; }
+      .head { display: flex; justify-content: space-between; gap: 8pt; }
+      h3 { margin: 0; font-size: 10pt; }
+      h3 span { color: #2b6cb0; }
+      .period { white-space: nowrap; }
+      ul { margin: 3pt 0 0; padding-left: 12pt; }
+      li { margin-bottom: 2pt; }
+    </style>
+  </head>
+  <body>
+    <h1>LE PHAM DANG KHOA</h1>
+    <p class="sub">Full-Stack Software Engineer (Backend-Focused) | TypeScript · Node.js · NestJS · PostgreSQL</p>
+    <p class="contact">
+      {p.showPhone && <span>{p.phone} · </span>}<span id="contact">Ho Chi Minh City, Vietnam · <a href={`mailto:${p.email}`}>{p.email}</a> · <a href={p.github}>{gh}</a> · <a href={Astro.site?.href}>{Astro.site?.host}</a></span>
+    </p>
+
+    <h2>Summary</h2>
+    <p>Full-Stack Software Engineer with 2.5 years of experience building B2B SaaS products, focused on backend development with TypeScript, Node.js (NestJS, Fastify) and PostgreSQL. Delivered multi-tenant RBAC, automated payment reconciliation and event-driven services for the SellingSync enterprise platform, and authored 200 structured test cases across its gateway, contract and payment modules. Front-end background in Angular enables end-to-end feature delivery and clear API contracts for cross-functional teams.</p>
+
+    <h2>Technical Skills</h2>
+    {skills.map(([k, v]) => <p><b>{k}:</b> {v}</p>)}
+
+    <h2>Work Experience</h2>
+    <div class="head"><h3><span>HEMIDI Corporation (HMD Group)</span> — Ho Chi Minh City</h3><span class="period">06/2024 – 12/2026</span></div>
+    {jobs.map((x) => (
+      <div class="item">
+        <div class="head"><h3>{x.role}</h3><span class="period">{x.period}</span></div>
+        <ul>{x.bullets.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    ))}
+
+    <h2>Projects</h2>
+    {projects.map((x) => (
+      <div class="item">
+        <div class="head"><h3>{x.title}</h3><span class="period">{x.period}</span></div>
+        {x.meta && <p>{x.meta}</p>}
+        <ul>{x.bullets.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    ))}
+
+    <h2>Education & Awards</h2>
+    {education.map((x) => (
+      <div class="item">
+        <div class="head"><h3>{x.title}</h3><span class="period">{x.period}</span></div>
+        {x.note && <p>{x.note}</p>}
+      </div>
+    ))}
+  </body>
+</html>

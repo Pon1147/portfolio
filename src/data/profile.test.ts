@@ -26,10 +26,10 @@ describe('profile', () => {
       'Backend', 'Data & Messaging', 'Frontend', 'Cloud & DevOps', 'Testing', 'AI-assisted dev',
     ]);
   });
-  it('has 2 roles with 7 and 2 bullets', () => {
+  it('has 2 roles with 6 and 2 bullets', () => {
     const roles = profile.experience[0]!.roles;
     expect(roles).toHaveLength(2);
-    expect(roles.map((r) => r.bullets.length)).toEqual([7, 2]);
+    expect(roles.map((r) => r.bullets.length)).toEqual([6, 2]);
   });
   it('hides phone by default', () => expect(profile.person.showPhone).toBe(false));
   it('helpers', () => {
