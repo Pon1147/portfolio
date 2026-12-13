@@ -23,6 +23,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.8.0",
+    "playwright": "^1.66.0",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

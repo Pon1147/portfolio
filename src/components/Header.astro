@@ -17,7 +17,7 @@ const other = otherLang(lang);
     {links.map(([id, label]) => <a href={`#${id}`} class="!text-muted hover:!text-fg">{pick(label, lang)}</a>)}
     <a id="lang-switch" href={routeFor(other)} hreflang={other} lang={other}
        class="rounded-md border border-line px-2.5 py-1 font-mono text-xs !text-fg2 no-underline hover:border-accent"
-       aria-label={pick(ui.switchLang, lang)}>{other.toUpperCase()}</a>
+       aria-label={`${other.toUpperCase()} — ${pick(ui.switchLang, lang)}`}>{other.toUpperCase()}</a>
     <button id="theme-toggle" type="button" aria-pressed="false" aria-label={pick(ui.toggleTheme, lang)}
        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-fg2 hover:border-accent">
       <svg aria-hidden="true" viewBox="0 0 24 24" class="h-[18px] w-[18px] fill-none stroke-current" stroke-width="1.8" stroke-linecap="round">
