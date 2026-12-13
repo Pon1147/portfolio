@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "verify:dist": "node scripts/check-dist.mjs",
-    "todos": "node -e \"const l=require('fs').readFileSync('src/data/profile.ts','utf8').split('\n');l.forEach((x,i)=>/TODO:/.test(x)&&console.log((i+1)+': '+x.trim()))\"",
+    "todos": "node scripts/todos.mjs",
     "deploy": "wrangler pages deploy dist"
   },
   "dependencies": {
