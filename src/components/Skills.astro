@@ -1,0 +1,18 @@
+---
+import { profile } from '../data/profile';
+import { pick } from '../data/i18n';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="skills" class="flex flex-col gap-8 border-t border-line py-16">
+  <h2 class="font-display text-3xl font-medium">{pick(profile.ui.skills, lang)}</h2>
+  <div class="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+    {profile.skills.map((g) => (
+      <div>
+        <h3 class="mb-1.5 font-mono text-[13px] text-accent">{pick(g.group, lang)}</h3>
+        <p class="text-[15px] leading-relaxed text-fg2">{g.items.join(', ')}</p>
+      </div>
+    ))}
+  </div>
+</section>

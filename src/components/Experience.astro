@@ -1,0 +1,31 @@
+---
+import { profile } from '../data/profile';
+import { pick } from '../data/i18n';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="experience" class="flex flex-col gap-8 border-t border-line py-16">
+  <h2 class="font-display text-3xl font-medium">{pick(profile.ui.experience, lang)}</h2>
+  {profile.experience.map((job) => (
+    <div class="flex flex-wrap gap-6">
+      <div class="flex-[1_1_200px] font-mono text-[13px] leading-relaxed text-muted">
+        <div>{pick(job.period, lang)}</div>
+        <div class="text-fg2">{job.company}</div>
+        <div>({job.companyNote})</div>
+      </div>
+      <ol class="flex min-w-0 flex-[999_1_560px] flex-col gap-8">
+        {job.roles.map((r) => (
+          <li class="flex flex-col gap-2.5">
+            <h3 class="text-[19px] font-semibold">{pick(r.title, lang)}
+              <span class="block font-mono text-[13px] font-normal text-muted sm:ml-2 sm:inline">{pick(r.period, lang)}</span>
+            </h3>
+            <ul class="flex list-disc flex-col gap-2 pl-5 text-[15px] leading-relaxed text-fg2 marker:text-accent">
+              {r.bullets.map((b) => <li>{pick(b, lang)}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</section>

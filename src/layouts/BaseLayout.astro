@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { pick, routeFor } from '../data/i18n';
+import type { Lang } from '../data/types';
+import ThemeScript from '../components/ThemeScript.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Header from '../components/Header.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const title = pick(profile.site.title, lang);
+const description = pick(profile.site.description, lang);
+const canonical = new URL(routeFor(lang), Astro.site).href;
+const alt = (l: Lang) => new URL(routeFor(l), Astro.site).href;
+const og = new URL(profile.site.ogImage, Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={alt('en')} />
+    <link rel="alternate" hreflang="vi" href={alt('vi')} />
+    <link rel="alternate" hreflang="x-default" href={alt('en')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0e1116" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'vi_VN'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'vi_VN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <ThemeScript />
+    <JsonLd lang={lang} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink">{pick(profile.ui.skipToContent, lang)}</a>
+    <div class="mx-auto max-w-[1080px] px-6">
+      <Header lang={lang} />
+      <main id="main"><slot /></main>
+    </div>
+  </body>
+</html>

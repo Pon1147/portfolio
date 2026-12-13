@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+import { pick } from '../data/i18n';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const e = profile.education;
+---
+<section id="about" class="flex flex-col gap-6 border-t border-line py-16">
+  <h2 class="font-display text-3xl font-medium">{pick(profile.ui.about, lang)}</h2>
+  <p class="max-w-[760px] text-base leading-relaxed text-fg2">{pick(profile.about, lang)}</p>
+  <div class="max-w-[760px]">
+    <h3 class="mb-2 font-mono text-[13px] text-accent">{pick(profile.ui.education, lang)}</h3>
+    <p class="text-[15px] text-fg2">{pick(e.degree, lang)} — {pick(e.school, lang)} ({e.period})</p>
+    <p class="text-[15px] text-muted">{pick(e.award, lang)}</p>
+  </div>
+</section>

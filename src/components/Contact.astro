@@ -1,0 +1,18 @@
+---
+import { profile } from '../data/profile';
+import { isTodo, pick } from '../data/i18n';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile.person;
+---
+<section id="contact" class="flex flex-col gap-5 border-t border-line pb-24 pt-20">
+  <h2 class="font-display text-[clamp(2rem,5vw,3rem)] font-medium leading-tight">{pick(profile.ui.contactTitle, lang)}</h2>
+  <div class="flex flex-wrap gap-x-6 gap-y-2 text-base">
+    <a href={`mailto:${p.email}`}>{p.email}</a>
+    <a href={p.github}>github.com/Pon1147</a>
+    {!isTodo(p.linkedin) && <a href={p.linkedin}>LinkedIn</a>}
+    {p.showPhone && <a href={`tel:${p.phone.replace(/[^+\d]/g, '')}`}>{p.phone}</a>}
+  </div>
+  <p class="mt-10 text-[13px] text-muted">© 2026 {p.name} · Astro · Cloudflare Pages</p>
+</section>

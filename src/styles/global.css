@@ -1,2 +1,31 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafaf9; --fg: #14181f; --fg2: #3a4350; --muted: #566070;
+  --line: #e3e6ea; --card: #ffffff; --chip: #eef1f4;
+  --accent: #0b7a66; --accent-ink: #ffffff;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0e1116; --fg: #e6e8eb; --fg2: #c9ced6; --muted: #a9b1bc;
+  --line: #222832; --card: #151a21; --chip: #1c222b;
+  --accent: #7dd3c0; --accent-ink: #0e1116;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-fg2: var(--fg2);
+  --color-muted: var(--muted); --color-line: var(--line); --color-card: var(--card);
+  --color-chip: var(--chip); --color-accent: var(--accent); --color-accent-ink: var(--accent-ink);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

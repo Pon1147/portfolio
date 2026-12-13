@@ -1,0 +1,23 @@
+---
+import { profile } from '../data/profile';
+import { isTodo, pick, routeFor } from '../data/i18n';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile.person;
+const url = new URL(routeFor(lang), Astro.site).href;
+const sameAs = [p.github, p.linkedin].filter((u) => !isTodo(u));
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  jobTitle: pick(p.headline, 'en'),
+  url,
+  email: p.email,
+  ...(p.showPhone ? { telephone: p.phone } : {}),
+  sameAs,
+  address: { '@type': 'PostalAddress', addressLocality: 'Ho Chi Minh City', addressCountry: 'VN' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Lac Hong University' },
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

@@ -1,0 +1,30 @@
+---
+import { profile } from '../data/profile';
+import { isTodo, pick } from '../data/i18n';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="projects" class="flex flex-col gap-8 border-t border-line py-16">
+  <h2 class="font-display text-3xl font-medium">{pick(profile.ui.projects, lang)}</h2>
+  <div class="grid gap-6 md:grid-cols-2">
+    {profile.projects.map((pr) => (
+      <article class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-card">
+        {isTodo(pr.image)
+          ? <div aria-hidden="true" class="flex aspect-video items-center justify-center bg-chip font-mono text-[13px] text-muted">{pr.name}</div>
+          : <img src={pr.image} alt="" width="640" height="360" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />}
+        <div class="flex flex-grow flex-col gap-3 p-6">
+          <h3 class="text-xl font-semibold">{pr.name}</h3>
+          <p class="text-[15px] leading-relaxed text-fg2">{pick(pr.description, lang)}</p>
+          <ul class="flex flex-wrap gap-2 font-mono text-xs text-muted">
+            {pr.tech.map((t) => <li class="rounded-md border border-line px-2 py-1">{t}</li>)}
+          </ul>
+          <div class="mt-auto flex gap-5 pt-2 text-sm">
+            {!isTodo(pr.demo) && pr.demo && <a href={pr.demo}>{pick(profile.ui.live, lang)} →</a>}
+            {!isTodo(pr.repo) && <a href={pr.repo}>{pick(profile.ui.source, lang)} →</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

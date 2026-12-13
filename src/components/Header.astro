@@ -1,0 +1,41 @@
+---
+import { profile } from '../data/profile';
+import { pick, otherLang, routeFor } from '../data/i18n';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = profile.ui;
+const links = [
+  ['about', ui.about], ['skills', ui.skills], ['experience', ui.experience],
+  ['projects', ui.projects], ['contact', ui.contact],
+] as const;
+const other = otherLang(lang);
+---
+<header class="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
+  <a href="#hero" class="font-mono text-[15px] !text-fg no-underline">{profile.person.handle}<span class="text-accent">/</span></a>
+  <nav aria-label={pick(ui.nav, lang)} class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+    {links.map(([id, label]) => <a href={`#${id}`} class="!text-muted hover:!text-fg">{pick(label, lang)}</a>)}
+    <a id="lang-switch" href={routeFor(other)} hreflang={other} lang={other}
+       class="rounded-md border border-line px-2.5 py-1 font-mono text-xs !text-fg2 no-underline hover:border-accent"
+       aria-label={pick(ui.switchLang, lang)}>{other.toUpperCase()}</a>
+    <button id="theme-toggle" type="button" aria-pressed="false" aria-label={pick(ui.toggleTheme, lang)}
+       class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-fg2 hover:border-accent">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-[18px] w-[18px] fill-none stroke-current" stroke-width="1.8" stroke-linecap="round">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+    </button>
+  </nav>
+</header>
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const sync = () => btn?.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  sync();
+  btn?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+    sync();
+  });
+  const sw = document.getElementById('lang-switch') as HTMLAnchorElement | null;
+  sw?.addEventListener('click', () => { sw.hash = location.hash; });
+</script>
