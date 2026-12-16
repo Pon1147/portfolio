@@ -7,3 +7,6 @@ dist
 Le_Pham_*.pdf
 Le Pham*.pdf
 /job-hunt/
+
+career/
+.claude/settings.local.json

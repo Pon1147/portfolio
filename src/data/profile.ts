@@ -40,7 +40,7 @@ export const profile: Profile = {
     { value: '2.5', label: { en: 'years building one B2B SaaS', vi: 'năm xây dựng một B2B SaaS' } },
     { value: '200', label: { en: 'test cases authored', vi: 'test case tự viết' } },
     { value: '1,300+', label: { en: 'automated tests in an OSS project', vi: 'test tự động trong dự án mã nguồn mở' } },
-    { value: '20+', label: { en: 'Discord servers served', vi: 'server Discord đang phục vụ' } },
+    { value: '10,000+', label: { en: 'users of my Discord bot', vi: 'người dùng Discord bot của tôi' } },
   ],
 
   about: {
@@ -133,13 +133,13 @@ export const profile: Profile = {
     {
       name: 'Bot Delta',
       description: {
-        en: 'Open-source Discord platform on discord.js v14, serving 20+ servers, 630+ commits. PayOS (HMAC-SHA256) + VietQR payments, SQLite WAL + MongoDB, AES-256-GCM encryption, 1,300+ Jest tests on GitHub Actions.',
-        vi: 'Discord platform mã nguồn mở trên discord.js v14, phục vụ 20+ server, 630+ commit. Thanh toán PayOS (HMAC-SHA256) + VietQR, SQLite WAL + MongoDB, mã hoá AES-256-GCM, 1.300+ Jest test chạy trên GitHub Actions.',
+        en: 'Open-source Discord platform on discord.js v14, serving 10,000+ users across 20+ servers, 680+ commits. PayOS (HMAC-SHA256) + VietQR payments, SQLite WAL + MongoDB, AES-256-GCM encryption, 1,300+ Jest tests on GitHub Actions.',
+        vi: 'Discord platform mã nguồn mở trên discord.js v14, phục vụ 10.000+ người dùng trên 20+ server, 630+ commit. Thanh toán PayOS (HMAC-SHA256) + VietQR, SQLite WAL + MongoDB, mã hoá AES-256-GCM, 1.300+ Jest test chạy trên GitHub Actions.',
       },
       tech: ['discord.js', 'Node.js', 'MongoDB', 'SQLite', 'Jest', 'GitHub Actions'],
       repo: 'https://github.com/Pon1147/bot-klb',
       demo: 'TODO: demo URL (or leave empty)',
-      image: 'TODO: screenshot /projects/bot-delta.png',
+      image: '/projects/bot-delta.jpg',
     },
     {
       name: 'LewLewStore',
@@ -149,8 +149,8 @@ export const profile: Profile = {
       },
       tech: ['Astro 5', 'Cloudflare Pages', 'Cloudflare D1'],
       repo: 'TODO: repo URL',
-      demo: 'TODO: live URL',
-      image: 'TODO: screenshot /projects/lewlewstore.png',
+      demo: 'https://lewlewshop.com/',
+      image: '/projects/lewlewstore.jpg',
     },
     {
       name: 'This portfolio',
@@ -161,7 +161,7 @@ export const profile: Profile = {
       tech: ['Astro 5', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages'],
       repo: 'https://github.com/Pon1147/portfolio',
       demo: 'https://lekhoa-portfolio.pages.dev/',
-      image: 'TODO: screenshot /projects/portfolio.png',
+      image: '/projects/portfolio.jpg',
     },
   ],
 
